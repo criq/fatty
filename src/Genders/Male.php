@@ -12,9 +12,9 @@ use Fatty\Calculator;
 use Fatty\Energy;
 use Fatty\Metrics\AmountMetricResult;
 use Fatty\Metrics\ArrayMetricResult;
+use Fatty\Metrics\BasalMetabolicRateMifflinStJeorAdjustmentMetric;
 use Fatty\Metrics\BodyFatPercentageMetric;
 use Fatty\Metrics\BodyTypeMetric;
-use Fatty\Metrics\QuantityMetric;
 use Fatty\Metrics\QuantityMetricResult;
 use Fatty\Metrics\SportProteinMatrixMetric;
 use Fatty\Metrics\StringMetricResult;
@@ -52,10 +52,9 @@ class Male extends \Fatty\Gender
 	 */
 	public function calcBasalMetabolicRateMifflinStJeorAdjustment(): QuantityMetricResult
 	{
-		return new QuantityMetric(
-			"basalMetabolicRateMifflinStJeorAdjustment",
-			new Energy(new Amount(5), "kcal"),
-		);
+		return (new QuantityMetricResult(new BasalMetabolicRateMifflinStJeorAdjustmentMetric))
+			->setResult(new Energy(new Amount(5), "kcal"))
+			;
 	}
 
 	/*****************************************************************************

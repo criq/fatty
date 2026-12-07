@@ -174,6 +174,12 @@ abstract class Gender
 
 	public function calcBasalMetabolicRateStrategy(Calculator $calculator): StringMetricResult
 	{
+		if (!$this->getBodyFatPercentageStrategy($calculator)) {
+			return (new StringMetricResult(new BasalMetabolicRateStrategyMetric))
+				->setResult(new StringValue(static::BASAL_METABOLIC_RATE_STRATEGY_MIFFLIN_STJEOR))
+				;
+		}
+
 		return (new StringMetricResult(new BasalMetabolicRateStrategyMetric))
 			->setResult(new StringValue(static::BASAL_METABOLIC_RATE_STRATEGY_KATCH_MCARDLE))
 			;

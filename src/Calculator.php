@@ -959,9 +959,16 @@ class Calculator implements RestResponseInterface
 			$result->addError(new MissingGenderError);
 		}
 
+		$bodyFatPercentageResult = $gender
+			? $gender->calcBodyFatPercentage($this)
+			: null;
+		if ($bodyFatPercentageResult) {
+			$result->addErrors($bodyFatPercentageResult->getErrors());
+		}
+
 		if (!$result->hasErrors()) {
 			$weightValue = $weight->getInUnit("kg")->getAmount()->getValue();
-			$bodyFatPercentageValue = $gender->calcBodyFatPercentage($this)->getResult()->getNumericalValue();
+			$bodyFatPercentageValue = $bodyFatPercentageResult->getResult()->getNumericalValue();
 
 			$bodyFatWeight = new Weight(
 				new Amount($weightValue * $bodyFatPercentageValue),
@@ -1003,9 +1010,14 @@ class Calculator implements RestResponseInterface
 		$weight = $this->getWeight();
 		if (!$weight) {
 			$result->addError(new MissingWeightError);
-		} else {
+		}
+
+		$activeBodyMassPercentageResult = $this->calcActiveBodyMassPercentage();
+		$result->addErrors($activeBodyMassPercentageResult->getErrors());
+
+		if (!$result->hasErrors()) {
 			$weightValue = $weight->getInUnit("kg")->getNumericalValue();
-			$activeBodyMassPercentageValue = $this->calcActiveBodyMassPercentage()->getResult()->getNumericalValue();
+			$activeBodyMassPercentageValue = $activeBodyMassPercentageResult->getResult()->getNumericalValue();
 			$resultValue = $weightValue * $activeBodyMassPercentageValue;
 			$formula = "weight[$weightValue] * activeBodyMassPercentage[$activeBodyMassPercentageValue]";
 			$result->setResult(new Weight(new Amount($resultValue), "kg"))->setFormula($formula);

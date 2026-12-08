@@ -83,6 +83,10 @@ abstract class MetricResult implements MetricResultCollectionAddable, RestRespon
 
 	public function getFormula(): ?string
 	{
+		if ($this->formula === null || $this->formula === "") {
+			return null;
+		}
+
 		return trim(preg_replace("/\s+/", " ", preg_replace("/[\t\n]/", " ", $this->formula)));
 	}
 
